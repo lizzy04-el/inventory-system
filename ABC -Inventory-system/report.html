@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>>
+    <title>Reports</title>
+    <link rel="stylesheet" href="styles.css">
+</head<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>>
+<body>
+
+<div class="navbar">
+    <h2>Inventory System</h2>
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>Reports</h2>
+<canvas id="chart" height="100"></canvas>
+    <button onclick="generateReport()">Generate Report</button>
+
+    <table id="reportTable">
+        <thead id="reportTableHead"></thead>
+        <tbody id="reportTableBody"></tbody>
+    </table>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+checkAuth();
+initializeReports();
+</script>
+
+</body>
+</html>

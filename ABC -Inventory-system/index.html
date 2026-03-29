@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Company - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ABC Company IMS</div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="reports.html">Reports</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+        <div class="user-info">
+            <span id="currentUser"></span> | <span id="currentLocation"></span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Inventory Dashboard</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Raw Materials</h3>
+                <div class="stat-number" id="totalRawMaterials">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Finished Goods</h3>
+                <div class="stat-number" id="finishedGoods">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Low Stock Items</h3>
+                <div class="stat-number" id="lowStockItems">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Production Orders</h3>
+                <div class="stat-number" id="productionOrders">0</div>
+            </div>
+        </div>
+
+        <div class="dashboard-sections">
+            <div class="section">
+                <h2>Recent Activities</h2>
+                <div id="recentActivities" class="activity-list">
+                    <!-- Activities will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Low Stock Alerts</h2>
+                <div id="lowStockAlerts" class="alert-list">
+                    <!-- Alerts will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadDashboardData();
+        });
+    </script>
+</body>
+</html>
